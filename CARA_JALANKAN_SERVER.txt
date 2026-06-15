@@ -1,0 +1,116 @@
+============================================================
+CARA MENJALANKAN APLIKASI MELALUI WEB SERVER LOKAL
+============================================================
+
+Error "Tainted canvases may not be exported" terjadi karena 
+aplikasi dijalankan langsung dari file system (file://). 
+Browser memblokir akses canvas ke gambar lokal karena alasan keamanan.
+
+SOLUSI: Jalankan aplikasi melalui web server lokal.
+
+============================================================
+CARA 1: Menggunakan Python (Paling Mudah)
+============================================================
+
+1. Buka Command Prompt (cmd) atau PowerShell
+2. Arahkan ke folder aplikasi:
+   cd "z:\Industrial Hygiene\New folder\hsecodingaldi\MAGANG kemnaker (PT GNI)\HSE Coding\kebisingan"
+
+3. Jalankan web server Python:
+   python -m http.server 8000
+
+4. Buka browser dan akses:
+   http://localhost:8000
+
+5. Untuk menghentikan server, tekan Ctrl+C di Command Prompt
+
+============================================================
+CARA 2: Menggunakan Extension VS Code "Live Server"
+============================================================
+
+1. Buka VS Code
+2. Install extension "Live Server" (oleh Ritwick Dey)
+3. Buka file index.html
+4. Klik kanan -> "Open with Live Server"
+5. Aplikasi akan terbuka otomatis di browser dengan server lokal
+
+============================================================
+CARA 3: Menggunakan XAMPP
+============================================================
+
+1. Install XAMPP jika belum ada
+2. Copy folder "kebisingan" ke C:\xampp\htdocs\
+3. Jalankan Apache di XAMPP Control Panel
+4. Akses di browser: http://localhost/kebisingan/
+
+============================================================
+CATATAN PENTING
+============================================================
+
+- Setelah menjalankan melalui web server, error tainted canvas 
+  seharusnya tidak muncul lagi
+- Pastikan semua file (index.html, script.js, style.css, 
+  hselogo.png, gnilogo.jpeg) berada di folder yang sama
+- Jika masih ada error, coba refresh halaman dengan Ctrl+F5
+
+============================================================
+PERBAIKAN PDF EXPORT (Diperbarui)
+============================================================
+
+Berikut perbaikan yang telah dilakukan untuk mengatasi masalah PDF:
+
+1. PERBAIKAN IMAGE LOADING (imgToBase64)
+   - Menggunakan fetch() + FileReader untuk file lokal
+   - Fallback ke placeholder logo jika gambar gagal dimuat
+   - Mencegah tainted canvas error
+
+2. PERBAIKAN CONTAINER POSITIONING
+   - Mengganti left: '-9999px' dengan visibility: hidden
+   - Elemen tetap dirender oleh browser tetapi tidak terlihat
+   - Mencegah masalah rendering pada beberapa browser
+
+3. PENAMBAHAN INFORMASI DI PDF
+   - Durasi kerja (jam)
+   - NAB (Nilai Ambang Batas) dalam dBA
+   - Catatan pengukuran (jika ada)
+
+4. STRUKTUR PDF OUTPUT
+   - Logo HSE (kiri) dan GN (kanan) di header
+   - Judul "Hasil Pengukuran Kebisingan"
+   - Informasi: Lokasi, Tanggal, Jam, Durasi Kerja, NAB
+   - Tabel 10 titik pengukuran
+   - Hasil rata-rata dengan indikator warning jika melebihi NAB
+   - Catatan (jika diisi)
+   - Footer otomatis
+
+============================================================
+CARA TESTING PDF EXPORT
+============================================================
+
+1. Jalankan aplikasi melalui web server lokal (lihat CARA 1-3 di atas)
+2. Isi form pengukuran:
+   - Lokasi
+   - Jam
+   - Durasi kerja (pilih dari dropdown)
+   - Masukkan 10 nilai pengukuran kebisingan (dBA)
+3. Setelah 10 titik terisi, hasil rata-rata akan muncul
+4. Isi catatan (opsional)
+5. Klik tombol "🧾 Unduh PDF"
+6. PDF akan otomatis diunduh dengan nama file:
+   Hasil_Kebisingan_[LOKASI]_[TANGGAL].pdf
+
+============================================================
+TROUBLESHOOTING
+============================================================
+
+Jika PDF masih tidak bisa dicetak:
+
+1. Pastikan menjalankan melalui web server (bukan file://)
+2. Buka Developer Console (F12) dan cek error di tab Console
+3. Pastikan library jsPDF dan html2canvas terload:
+   - Cek network tab untuk script dari cdnjs.cloudflare.com
+4. Coba refresh halaman dengan Ctrl+F5
+5. Pastikan browser yang digunakan mendukung fitur modern
+   (Chrome, Firefox, Edge terbaru)
+
+============================================================

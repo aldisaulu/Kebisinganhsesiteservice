@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../Pencahayaan"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "Pencahayaan"
+	}
+}
